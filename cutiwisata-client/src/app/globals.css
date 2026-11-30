@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-teal: #0D9488;
+  --color-brand-coral: #F97316;
+  /* --font-display: "Inter Sans", system-ui, sans-serif; */
+  --font-sans: "Inter", system-ui, sans-serif;
+}
