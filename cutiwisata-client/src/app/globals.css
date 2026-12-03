@@ -9,6 +9,7 @@
   --color-brand-coral: #F97316;
   /* --font-display: "Inter Sans", system-ui, sans-serif; */
   --font-sans: "Inter", system-ui, sans-serif;
+  --breakpoint-3xl:120rem;
 }
 
 @theme inline {
