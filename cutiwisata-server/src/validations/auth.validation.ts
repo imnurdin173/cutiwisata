@@ -60,3 +60,20 @@ export const resetPasswordSchema = z.object({
 
 export type LoginInput = z.infer<typeof loginSchema>
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>
+
+export const googleAuthSchema = z.object({
+    idToken: z.string().min(1, "Google token wajib diisi"),
+    role: z.enum(["USER", "TENANT"])
+})
+
+export const completeTenantProfileSchema = z.object({
+    businessName: z.string().trim().min(2, "Nama bisnis wajib diisi"),
+    phone: z.string().trim().min(8, "Nomor HP tidak valid").regex(/^[0-9]+$/, "Hanya boleh berisi angka"),
+    address: z.string().trim().min(5, "Alamat bisnis wajib diisi"),
+    bankName: z.string().trim().min(2, "Nama bank wajib diisi"),
+    bankAccountNumber: z.string().trim().min(5, "Nomor rekening tidak valid").regex(/^[0-9]+$/, "Hanya boleh berisi angka"),
+    bankAccountHolder: z.string().trim().min(2, "Nama pemilik rekening wajib diisi")
+})
+
+export type GoogleAuthInput = z.infer<typeof googleAuthSchema>
+export type CompleteTenantProfileInput = z.infer<typeof completeTenantProfileSchema>
