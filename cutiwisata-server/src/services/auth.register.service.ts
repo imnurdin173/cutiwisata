@@ -2,7 +2,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "../config/prisma";
 import type { Role } from "../generated/prisma/enums";
 import { AppError } from "../utils/appError";
-import type { verifyTenantInput, VerifyUserInput } from "../validation/auth.validation";
+import type { verifyTenantInput, VerifyUserInput } from "../validations/auth.validation";
 import { createVerificationToken, sendVerifyEmailLink, validateActiveToken } from "./auth.token.service";
 import { email, input } from "zod";
 

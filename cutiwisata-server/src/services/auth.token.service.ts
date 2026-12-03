@@ -37,3 +37,15 @@ export const validateActiveToken = async (rawToken: string, type: TokenType) => 
   if (record.expiresAt < new Date()) throw new AppError(400, "Token sudah melewati 1 jam atau sudah kadaluwarsa");
   return record;
 };
+
+export const sendResetPasswordLink = async (email: string, rawToken: string) => {
+  const params = new URLSearchParams({token: rawToken})
+  const url = `${env.appUrl}/reset-password?${params.toString()}`
+  await sendActionEmail(
+    email,
+    "Atur Ulang Kata Sandi CutiWisata",
+    "Permintaan Atur Ulang Kata Sandi",
+    url,
+    "Buat Kata Sandi Baru"
+  )
+}

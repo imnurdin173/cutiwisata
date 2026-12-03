@@ -1,4 +1,4 @@
-import {email, z} from "zod";
+import {z} from "zod";
 
 export const passwordRule = z
 .string()
@@ -42,3 +42,21 @@ export const verifyTenantSchema = z
 
 export type VerifyUserInput = z.infer<typeof verifyUserSchema>
 export type verifyTenantInput = z.infer<typeof verifyTenantSchema>
+
+export const loginSchema = z.object({
+    email: z.string().trim().toLowerCase().email("Format email tidak valid"),
+    password: z.string().min(1, "Kata sandi wajib diisi")
+})
+
+export const resetPasswordSchema = z.object({
+    token: z.string().min(1, "Token wajib diisi"),
+    password: passwordRule,
+    confirmPassword: z.string(),
+})
+.refine((d) => d.password === d.confirmPassword, {
+    message: "Konfirmasi kata sandi tidak cocok",
+    path: ["confirmPassword"]
+})
+
+export type LoginInput = z.infer<typeof loginSchema>
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>

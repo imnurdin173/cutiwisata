@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { emailOnlySchema, verifyTenantSchema, verifyUserSchema } from "../validation/auth.validation";
+import { emailOnlySchema, verifyTenantSchema, verifyUserSchema } from "../validations/auth.validation";
 import { registerByEmail, resendVerification, verifyTenantAndSetPassword, verifyUserAndSetPassword } from "../services/auth.register.service";
 import { validateActiveToken } from "../services/auth.token.service";
 import { successResponse } from "../utils/response";
