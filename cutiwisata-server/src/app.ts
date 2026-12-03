@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import { mountRouter } from "./utils/routeRegistry.js";
 import healthRouter from "./routes/health.routes";
 import apindexRouter from "./routes/apindex.routes";
+import authRouter from "./routes/auth.routes.js"
 
 const app = express();
 
@@ -24,7 +25,7 @@ if (env.nodeEnv === "development") {
 }
 
 mountRouter(app, "/api/health", "API Health", healthRouter);
-
+mountRouter(app, "/api/auth", "Auth", authRouter)
 
 // 404
 app.use((_req: Request, res: Response) => {
