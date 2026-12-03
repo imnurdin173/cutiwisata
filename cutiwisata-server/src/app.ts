@@ -24,8 +24,8 @@ if (env.nodeEnv === "development") {
     mountRouter(app, "/", "Katalog API", apindexRouter);
 }
 
-mountRouter(app, "/api/health", "API Health", healthRouter);
-mountRouter(app, "/api/auth", "Auth", authRouter)
+// mountRouter(app, "/api/health", "API Health", healthRouter);
+mountRouter(app, "/api/auth", "Otentikasi", authRouter)
 
 // 404
 app.use((_req: Request, res: Response) => {

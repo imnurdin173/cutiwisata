@@ -5,7 +5,7 @@ import ProfileTopbar from "./profileTopbar";
 
 export default function TopbarDashboard() {
     return (
-        <header className="flex h-14 items-center justify-between shadow-lg bg-white px-4">
+        <header className="hidden md:flex h-14 items-center justify-between shadow-lg bg-white px-4">
             <p className="text-md font-semibold">Cutiwisata Tenant Management System</p>
             <Clock />
             <div className="flex items-center gap-4">

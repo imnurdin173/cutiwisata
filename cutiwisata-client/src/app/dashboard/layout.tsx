@@ -1,4 +1,5 @@
 import MascotSides from "@/components/dashboard/menubar/menubar-3XL-mascot";
+import MobileNav from "@/components/dashboard/menubar/mobileNav";
 import SidebarDashboard from "@/components/dashboard/menubar/sidebar";
 import TopbarDashboard from "@/components/dashboard/menubar/topbar";
 import type { Metadata } from "next";
@@ -26,9 +27,10 @@ export default function DashboardLayout({
         <SidebarDashboard />
         <div className="flex min-w-0 flex-1 flex-col">
           <TopbarDashboard />
-          <main className="flex-1 p-4 bg-slate-100">{children}</main>
+          <main className="flex-1 p-4 bg-slate-100 pb-24 md:pb-4">{children}</main>
         </div>
       </div>
+      <MobileNav />
     </div>
   );
 }
