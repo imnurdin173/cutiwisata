@@ -15,7 +15,6 @@ declare global {
 export const authenticate = (req: Request, _res: Response, next: NextFunction): void => {
     const token = req.cookies?.[AUTH_COOKIE_NAME] as string | undefined
     if (!token) throw new AppError(401, "Silakan login terlebih dahulu")
-
         try {
             req.user = verifyAccessToken(token)
             next()

@@ -49,6 +49,7 @@ export default function SidebarItem({ item }: SidebarItemProps) {
 
   return (
     <div>
+
       <button
         type="button"
         aria-expanded={open}

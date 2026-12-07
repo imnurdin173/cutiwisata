@@ -38,7 +38,7 @@ export const NAV_ITEMS_TENANT: NavItem[] = [
     {label: "Data Transaksi", href: "/dashboard/transactions"},
     {label: "Data Transfer Manual", href: "/dashboard/transactions/transfer-manual"}
   ] },
-  { label: "Ulasan", href: "/dashboardreviews", icon: MessageCircle },
+  { label: "Ulasan", href: "/dashboard/reviews", icon: MessageCircle },
   { label: "Laporan", href: "/dashboard/reports", icon: BarChart3 },
   {
     label: "Kelola Akun",
