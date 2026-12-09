@@ -27,7 +27,7 @@ export function RolePickerStep({ activeRole }: { activeRole: UserRole }) {
       <p className="mt-2 max-w-md text-xs text-slate-600 sm:text-sm">Silakan pilih peranmu yang sesuai untuk masuk CutiWisata. Pastikan peran yang kamu pilih sudah sesuai dengan email yang terdaftar.</p>
       <div className="my-6 flex items-center justify-center gap-4">
         <RoleCardItem href="/user/login" label="Wisatawan" imageSrc="/mascot-1.png" active={activeRole === "USER"} />
-        <RoleCardItem href="/tenant/login" label="Tenant / Penyedia" imageSrc="/mascot-2.png" active={activeRole === "TENANT"} />
+        <RoleCardItem href="/tenant/login" label="Tenant / Penyedia" imageSrc="/mascot-tenant.png" active={activeRole === "TENANT"} />
       </div>
       <Link href={nextHref} className="w-full rounded-lg bg-brand-teal py-3 text-sm font-semibold text-white transition hover:bg-teal-700">
         Lanjutkan

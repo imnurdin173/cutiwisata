@@ -46,7 +46,7 @@ export const googleLoginApi = async (idToken: string, role: UserRole) => {
 };
 
 export const completeTenantProfileApi = async (payload: CompleteTenantForm) => {
-  const { data } = await api.post<ApiResponse<unknown>>("/auth/temant/complete-profile", payload);
+  const { data } = await api.post<ApiResponse<unknown>>("/auth/tenant/complete-profile", payload);
   return data;
 };
 

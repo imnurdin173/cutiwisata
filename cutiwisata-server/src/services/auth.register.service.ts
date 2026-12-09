@@ -45,11 +45,11 @@ export const verifyTenantAndSetPassword = async (input: verifyTenantInput): Prom
   const record = await validateActiveToken(input.token, "VERIFYEMAIL");
   if (record.user.role !== "TENANT") throw new AppError(403, "Role token tidak sesuai");
   const passwordHash = await bcrypt.hash(input.password, 10);
-  const { token: _t, password: _p, confirmPassword: _c, ...profilData } = input;
+  const { token: _t, password: _p, confirmPassword: _c, phone, ...profilData } = input;
   await prisma.$transaction([
     prisma.user.update({
       where: { id: record.userId },
-      data: { name: input.businessName, passwordHash, isVerified: true },
+      data: { name: input.businessName, phone, passwordHash, isVerified: true },
     }),
     prisma.tenantProfile.create({ data: { userId: record.userId, ...profilData } }),
     prisma.verificationToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),

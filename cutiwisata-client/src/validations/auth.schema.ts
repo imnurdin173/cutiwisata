@@ -62,7 +62,7 @@ export const resetPasswordSchema = z
     path: ["confirmPassword"]
 })
 
-export type emailOnlyForm = z.infer<typeof emailOnlySchema>
+export type EmailOnlyForm = z.infer<typeof emailOnlySchema>
 export type LoginForm = z.infer<typeof loginSchema>
 export type VerifyUserForm = z.infer<typeof verifyUserSchema>
 export type VerifyTenantForm = z.infer<typeof verifyTenantSchema>

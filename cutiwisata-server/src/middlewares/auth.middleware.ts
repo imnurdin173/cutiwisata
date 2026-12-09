@@ -29,6 +29,6 @@ export const authorizeRoles = (...allowedRoles: Role[]) => {
         if (!req.user || !allowedRoles.includes(req.user.role)) {
             throw new AppError (403, "Anda tidak memiliki akses ke fitur ini")
         }
-        (next)
+        next()
     }
 }
