@@ -62,10 +62,10 @@ export const saveGoogleTenantProfile = async (
 ) => {
     const existing = await prisma.tenantProfile.findUnique({where: {userId}})
     if (existing) throw new AppError (409, "Profil bisnis Tenant sudah dilengkapi")
-    
+    const {phone, ...profileData} = input
     const [, profile] = await prisma.$transaction([
-        prisma.user.update({where: {id: userId}, data: {name: input.businessName}}),
-        prisma.tenantProfile.create({data: {userId, ...input}})
+        prisma.user.update({where: {id: userId}, data: {name: input.businessName, phone}}),
+        prisma.tenantProfile.create({data: {userId, ...profileData}})
     ])
     return profile
 }
