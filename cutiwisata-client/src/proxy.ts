@@ -5,7 +5,7 @@ interface CookieTokenPayload {
   exp?: number;
 }
 
-const GUEST_ONLY_PATHS = ["/user/login", "/user/register", "/tenant/login", "/tenant-register", "/forgot-password"];
+const GUEST_ONLY_PATHS = ["/user/login", "/user/register", "/tenant/login", "/tenant/register", "/forgot-password"];
 
 const USER_PRIVATE_PREFIXES = ["/bookings", "/transactions", "/reviews"];
 
