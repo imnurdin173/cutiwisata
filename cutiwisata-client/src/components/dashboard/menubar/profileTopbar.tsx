@@ -45,7 +45,7 @@ export default function ProfileTopbar({
       >
         <div className="overflow-hidden rounded-md bg-white py-1 shadow-lg">
           <Link
-            href="/"
+            href="/dashboard/profile"
             role="menuitem"
             className="flex items-center gap-2 px-3 py-2 text-md hover:bg-slate-100"
           >

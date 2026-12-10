@@ -20,9 +20,10 @@ function renderCatalogHtml(data: { total: number; endpoints: EndPointDoc[] }): s
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/src/favicon-orange2.png" sizes="32x32">
   <title>Cutiwisata v1 API — Katalog Endpoint</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0c1a13; color: #e2e8f0; margin: 40px auto; max-width: 960px; }
+    body { font-family: system-ui, sans-serif; background: #042f2e; color: #e2e8f0; margin: 40px auto; max-width: 960px; }
     h1 { font-size: 24px; font-weight: 700; }
     h1 small { color: #64748b; font-weight: 400; }
     code { color: #7dd3fc; font-size: 14px; }

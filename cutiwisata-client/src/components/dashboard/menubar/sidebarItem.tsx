@@ -22,8 +22,8 @@ export default function SidebarItem({ item }: SidebarItemProps) {
   const baseClass =
     "flex w-full items-center gap-2 px-3 py-2 text-sm md:text-md lg:text-lg text-white transition-colors";
   const activeClass = isActive
-    ? "bg-linear-to-r from-white/50 to-teal-950 font-semibold"
-    : "hover:bg-white/10";
+    ? "bg-linear-to-r from-white/50 to-teal-950 font-semibold lg:rounded-l-3xl"
+    : "hover:bg-white/10 lg:rounded-l-3xl";
 
   const content = (
     <>
@@ -49,6 +49,7 @@ export default function SidebarItem({ item }: SidebarItemProps) {
 
   return (
     <div>
+
       <button
         type="button"
         aria-expanded={open}
