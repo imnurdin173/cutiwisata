@@ -5,6 +5,7 @@ import type { Role } from "../generated/prisma/enums.js"
 
 export interface JwtPayloadData {
     userId: string
+    email: string
     role: Role
     isVerified: boolean
 }
