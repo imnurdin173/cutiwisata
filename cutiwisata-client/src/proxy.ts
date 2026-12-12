@@ -32,8 +32,7 @@ function resolveRedirectTarget(pathname: string, role: CookieTokenPayload["role"
     return role === "TENANT" ? "/dashboard" : "/";
   }
   if (matchesPrefix(pathname, ["/dashboard"]) && role !== "TENANT") return "/";
-  if ((pathname === "/" || matchesPrefix(pathname, USER_PRIVATE_PREFIXES)) && role === "TENANT") {
-    return "/dashboard";
+  if ((pathname === "/" || matchesPrefix(pathname, USER_PRIVATE_PREFIXES)) && role === "TENANT") {return "/dashboard";
   }
   if (matchesPrefix(pathname, USER_PRIVATE_PREFIXES) && !role) return "/";
   return null;

@@ -50,7 +50,7 @@ const findOrCreateGoogleUser = async (
 export const loginWithGoogle = async (input: GoogleAuthInput) => {
     const googleProfile = await verifyGoogleToken(input.idToken)
     const user = await findOrCreateGoogleUser(googleProfile, input.role)
-    const token = signAccessToken({userId: user.id, role: user.role, isVerified: true})
+    const token = signAccessToken({userId: user.id, email: user.email, role: user.role, isVerified: true})
     const needsTenantProfile = user.role === "TENANT" && !user.tenantProfile
     const {id, name, email, role, isVerified, avatar} = user
     return {token, needsTenantProfile, user: {id, name, email, role, isVerified, avatar}}

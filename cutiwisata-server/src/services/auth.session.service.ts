@@ -10,6 +10,7 @@ const USER_SAFE_SELECT = {
   id: true,
   name: true,
   email: true,
+  phone: true,
   role: true,
   authProvider: true,
   isVerified: true,
@@ -32,7 +33,7 @@ const validateLoginUser = async (input: LoginInput, expectedRole: Role) => {
 
 export const loginByRole = async (input: LoginInput, expectedRole: Role) => {
   const user = await validateLoginUser(input, expectedRole);
-  const token = signAccessToken({ userId: user.id, role: user.role, isVerified: user.isVerified });
+  const token = signAccessToken({ userId: user.id, email: user.email, role: user.role, isVerified: user.isVerified });
   const safeUser = {
     id: user.id,
     name: user.name,

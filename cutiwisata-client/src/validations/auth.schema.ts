@@ -47,7 +47,7 @@ export const verifyTenantSchema = z
 })
 .refine((d) => d.password === d.confirmPassword, {
     message: "Konfirmasi kata sandi tidak cocok",
-    path: ["confirmPasssword"]
+    path: ["confirmPassword"]
 })
 
 export const completeTenantSchema = z.object(tenantProfileFields)
