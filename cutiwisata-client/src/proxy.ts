@@ -7,7 +7,7 @@ interface CookieTokenPayload {
 
 const GUEST_ONLY_PATHS = ["/user/login", "/user/register", "/tenant/login", "/tenant/register", "/forgot-password"];
 
-const USER_PRIVATE_PREFIXES = ["/bookings", "/transactions", "/reviews"];
+const USER_PRIVATE_PREFIXES = ["/bookings", "/transactions", "/reviews", "/profile"];
 
 function readRoleFromToken(token?: string): CookieTokenPayload["role"] | null {
   if (!token) return null;

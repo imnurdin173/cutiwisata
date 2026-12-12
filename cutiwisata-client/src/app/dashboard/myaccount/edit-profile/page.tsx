@@ -1,3 +1,5 @@
+import { ProfileEditor } from "@/components/profile/ProfileEditor";
+
 export default function EditProfilePage() {
-  return <div>Edit Profile (segera hadir)</div>;
+  return <ProfileEditor />
 }

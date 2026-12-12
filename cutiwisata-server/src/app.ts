@@ -10,6 +10,7 @@ import healthRouter from "./routes/health.routes";
 import apindexRouter from "./routes/apindex.routes";
 import authRouter from "./routes/auth.routes.js"
 import bookingRoutes from "./routes/booking.routes.js";
+import profileRoutes from "./routes/profile.routes.js"
 
 const app = express();
 
@@ -29,6 +30,7 @@ if (env.nodeEnv === "development") {
 // mountRouter(app, "/api/health", "API Health", healthRouter);
 mountRouter(app, "/api/auth", "Otentikasi", authRouter)
 mountRouter(app, "/api/bookings", "Bookings", bookingRoutes);
+mountRouter(app, "/api/profile", "Profil", profileRoutes)
 // 404
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ message: "Route tidak ditemukan" });
