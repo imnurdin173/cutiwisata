@@ -1,8 +1,10 @@
 import { prisma } from "../config/prisma";
+import bcrypt from "bcryptjs";
 import type { Role } from "../generated/prisma/enums";
 import { AppError } from "../utils/appError";
 import { uploadBufferToCloudinary } from "../utils/cloudinary.util";
-import type { UpdateProfileInput } from "../validations/profile.validation";
+import type { ChangePasswordInput, UpdateProfileInput } from "../validations/profile.validation";
+
 
 const PROFILE_SAFE_SELECT = {
   id: true,
@@ -45,3 +47,16 @@ export const updateUserAvatar = async (userId: string, fileBuffer: Buffer) => {
     select: PROFILE_SAFE_SELECT,
   });
 };
+
+export const changeUserPassword = async (userId: string, input: ChangePasswordInput): Promise<void> => {
+  const user = await prisma.user.findUnique({where: {id: userId}})
+  if (!user || user.deletedAt) throw new AppError(404, "Pengguna tidak ditemukkan")
+  if (user.authProvider !== "EMAIL" || !user.passwordHash){
+    throw new AppError(404, "Ganti kata sandi hanya berlaku untuk akun email")
+  }
+  const isMatch = await bcrypt.compare(input.currentPassword, user.passwordHash)
+  if (!isMatch) throw new AppError(400, "Kata sandi saat ini salah")
+
+  const passwordHash = await bcrypt.hash(input.newPassword, 10)
+  await prisma.user.update({where: {id: userId}, data: {passwordHash}})
+}

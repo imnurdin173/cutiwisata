@@ -1,6 +1,6 @@
 import { api } from "@/lib/axios";
 import type { ApiResponse, AuthUser } from "@/types/auth";
-import type { UpdateProfileForm } from "@/validations/profile.schema";
+import type { UpdateProfileForm, ChangePasswordForm } from "@/validations/profile.schema";
 
 export const updateProfileApi = async (payload: UpdateProfileForm): Promise<AuthUser> => {
     const {data} = await api.patch<ApiResponse<AuthUser>>("/profile", payload)
@@ -14,4 +14,9 @@ export const uploadAvatarApi = async (file: File): Promise<AuthUser> => {
         headers: {"Content-Type": "multipart/form-data"}
     })
     return data.data
+}
+
+export const changePasswordApi = async (payload: ChangePasswordForm) => {
+    const {data} = await api.patch<ApiResponse<null>>("/profile/password", payload)
+    return data
 }

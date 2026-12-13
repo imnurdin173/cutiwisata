@@ -1,4 +1,5 @@
 import {z} from "zod"
+import { passwordRule } from "./auth.validation"
 
 export const updateProfileSchema = z.object({
     name: z.string().trim().min(2, "Nama minimal 2 karakter"),
@@ -11,3 +12,15 @@ export const updateProfileSchema = z.object({
 })
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>
+
+export const changePasswordSchema = z.object({
+    currentPassword: z.string().min(1, "Kata sandi saat ini wajib diisi"),
+    newPassword: passwordRule,
+    confirmPassword: z.string()
+})
+.refine((d) => d.newPassword === d.confirmPassword, {
+    message: "Konfirmasi kata sandi tidak cocok",
+    path: ["confirmPassword"]
+})
+
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>

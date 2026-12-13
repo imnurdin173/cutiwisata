@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { passwordRule } from "./auth.schema";
 
 const MAX_AVATAR_BYTES = 1 * 1024 * 1024;
 const ALLOWED_AVATAR_MIMES = ["image/jpeg", "image/png", "image/gif"];
@@ -36,3 +37,15 @@ export function validateAvatarFile(file: File): string | null {
     }
     return null
 }
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Kata sandi saat ini wajib diisi"),
+  newPassword: passwordRule,
+  confirmPassword: z.string()
+})
+.refine((d) => d.newPassword === d.confirmPassword, {
+  message: "Konfirmasi kata sandi tidak cocok",
+  path: ["confirmPassword"]
+})
+
+export type ChangePasswordForm = z.infer<typeof changePasswordSchema>
