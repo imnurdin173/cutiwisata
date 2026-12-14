@@ -9,9 +9,14 @@ export default function UserProfilePage() {
           <Link href="/" className="text-sm font-medium text-teal-700 hover:underline">
             ← Kembali ke Beranda
           </Link>
-          <Link href="/profile/change-password" className="text-sm font-medium text-orange-600 hover:underline">
-            Ubah Kata Sandi →
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link href="/profile/change-email" className="text-sm font-medium text-teal-700 hover:underline">
+              Ubah Email →
+            </Link>
+            <Link href="/profile/change-password" className="text-sm font-medium text-orange-600 hover:underline">
+              Ubah Kata Sandi →
+            </Link>
+          </div>
         </div>
         <ProfileEditor />
       </div>

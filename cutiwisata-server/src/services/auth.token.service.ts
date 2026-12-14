@@ -49,3 +49,15 @@ export const sendResetPasswordLink = async (email: string, rawToken: string) => 
     "Buat Kata Sandi Baru"
   )
 }
+
+export const sendChangeEmailLink = async (newEmail: string, rawToken: string) => {
+  const params = new URLSearchParams({token: rawToken})
+  const url = `${env.appUrl}/verify-change-email?${params.toString()}`
+  await sendActionEmail(
+    newEmail,
+    "Verifikasi Perubahan Email CutiWisata",
+    "Konfirmasi Email Baru Kamu",
+    url,
+    "Verifikasi Email Baru"
+  )
+}

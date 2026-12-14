@@ -49,3 +49,9 @@ export const changePasswordSchema = z.object({
 })
 
 export type ChangePasswordForm = z.infer<typeof changePasswordSchema>
+
+export const changeEmailSchema = z.object({
+  newEmail: z.string().trim().toLowerCase().email("Format email baru tidak valid")
+})
+
+export type ChangeEmailForm = z.infer<typeof changeEmailSchema>

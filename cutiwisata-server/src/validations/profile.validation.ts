@@ -24,3 +24,11 @@ export const changePasswordSchema = z.object({
 })
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>
+
+export const changeEmailSchema = z.object({
+    newEmail: z.string().trim().toLowerCase().email("Format email baru tidak valid")
+})
+
+export const verifyChangeEmailSchema = z.object({
+    token: z.string().min(1, "Token verifikasi wajib diisi")
+})
