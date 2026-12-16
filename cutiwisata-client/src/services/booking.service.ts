@@ -1,12 +1,26 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
-function devHeaders(): HeadersInit {
-  if (process.env.NEXT_PUBLIC_USE_MOCK_AUTH === "true") {
-    return { "x-mock-user-id": "11111111-1111-4111-8111-111111111111" };
+async function getServerCookieHeader(): Promise<Record<string, string>> {
+  if (typeof window === "undefined") {
+    const { cookies } = await import("next/headers");
+    const cookieStore = await cookies();
+    const cookieStr = cookieStore.toString();
+    return cookieStr ? { Cookie: cookieStr } : {};
   }
-  {
-    return {};
-  }
+  return {};
+}
+
+export async function fetchCurrentUserApi() {
+  const res = await fetch(`${API_URL}/auth/me`, {
+    headers: await getServerCookieHeader(),
+    credentials: "include",
+    cache: "no-store",
+  });
+  if (res.status === 401) return null;
+  const json = await res.json();
+  if (!res.ok)
+    throw new Error(json.message || "Gagal memverifikasi sesi pengguna.");
+  return json.data ?? json.user ?? json;
 }
 
 export async function createReservationApi(payload: {
@@ -17,7 +31,8 @@ export async function createReservationApi(payload: {
 }) {
   const res = await fetch(`${API_URL}/bookings`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...devHeaders() },
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
     body: JSON.stringify(payload),
   });
   const json = await res.json();
@@ -27,7 +42,8 @@ export async function createReservationApi(payload: {
 
 export async function fetchBookingByIdApi(id: string) {
   const res = await fetch(`${API_URL}/bookings/${id}`, {
-    headers: { ...devHeaders() },
+    headers: await getServerCookieHeader(),
+    credentials: "include",
     cache: "no-store",
   });
   const json = await res.json();
@@ -41,7 +57,7 @@ export async function uploadPaymentProofApi(bookingId: string, file: File) {
 
   const res = await fetch(`${API_URL}/bookings/${bookingId}/payment-proof`, {
     method: "PATCH",
-    headers: { ...devHeaders() },
+    credentials: "include",
     body: formData,
   });
   const json = await res.json();
@@ -52,7 +68,8 @@ export async function uploadPaymentProofApi(bookingId: string, file: File) {
 
 export async function fetchRoomCheckoutInfoApi(roomTypeId: string) {
   const res = await fetch(`${API_URL}/bookings/room-info/${roomTypeId}`, {
-    headers: { ...devHeaders() },
+    headers: await getServerCookieHeader(),
+    credentials: "include",
     cache: "no-store",
   });
   const json = await res.json();
@@ -77,7 +94,8 @@ export async function fetchMyBookingsApi(params?: {
   query.set("limit", "2");
 
   const res = await fetch(`${API_URL}/bookings/me?${query.toString()}`, {
-    headers: { ...devHeaders() },
+    headers: await getServerCookieHeader(),
+    credentials: "include",
     cache: "no-store",
   });
   const json = await res.json();
@@ -96,7 +114,7 @@ export async function fetchMyBookingsApi(params?: {
 export async function cancelBookingApi(bookingIdentifier: string) {
   const res = await fetch(`${API_URL}/bookings/${bookingIdentifier}/cancel`, {
     method: "PATCH",
-    headers: { ...devHeaders() },
+    credentials: "include",
   });
   const json = await res.json();
   if (!res.ok) throw new Error(json.message || "Gagal membatalkan pesanan.");

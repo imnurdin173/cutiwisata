@@ -29,23 +29,13 @@ const bookingIdParamSchema = z.object({
 
 export async function handleCreateBooking(req: Request, res: Response) {
   try {
-    console.log(
-      "[POST /api/bookings] headers:",
-      req.headers["content-type"],
-      "body:",
-      req.body,
-    );
-
-    if (!req.user?.isVerified) {
-      return res.status(403).json({ message: "Akun belum terverifikasi." });
+    if (!req.user) {
+      return res.status(401).json({ message: "Silakan login terlebih dahulu." });
     }
-    if (!req.body || typeof req.body !== "object") {
-      return res
-        .status(400)
-        .json({
-          message:
-            "Request body kosong. Pastikan app.use(express.json()) aktif.",
-        });
+    if (!req.user.isVerified) {
+      return res.status(403).json({
+        message: "Akun Anda belum terverifikasi. Silakan verifikasi email terlebih dahulu.",
+      });
     }
 
     const parsed = createBookingSchema.parse(req.body);
@@ -54,9 +44,9 @@ export async function handleCreateBooking(req: Request, res: Response) {
       ...parsed,
     });
 
-    res.status(201).json({ message: "Reservasi berhasil dibuat.", data });
+    return res.status(201).json({ message: "Reservasi berhasil dibuat.", data });
   } catch (err: unknown) {
-    res.status(400).json({
+    return res.status(400).json({
       message: formatErrorMessage(err, "Gagal membuat reservasi."),
     });
   }
@@ -107,7 +97,7 @@ export async function handleGetRoomCheckoutInfo(req: Request, res: Response) {
 
 export async function handleGetMyBookings(req: Request, res: Response) {
   try {
-    const userId = req.user?.userId || req.user?.userId;
+    const userId = req.user!.userId || req.user?.userId;
     if (!userId)
       return res.status(401).json({ message: "Sesi pengguna tidak valid." });
 
@@ -146,7 +136,7 @@ export async function handleCancelBooking(req: Request, res: Response) {
   try {
     const userId = req.user?.userId || req.user?.userId;
     const { id } = bookingIdParamSchema.parse(req.params);
-    const data = await bookingService.cancelUserBooking(id, userId!);
+    const data = await bookingService.cancelUserBooking(id, req.user!.userId);
     return res.json({ message: "Pesanan berhasil dibatalkan.", data });
   } catch (err: unknown) {
     return res.status(400).json({
