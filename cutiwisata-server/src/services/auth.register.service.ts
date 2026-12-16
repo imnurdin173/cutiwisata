@@ -4,7 +4,6 @@ import type { Role } from "../generated/prisma/enums";
 import { AppError } from "../utils/appError";
 import type { verifyTenantInput, VerifyUserInput } from "../validations/auth.validation";
 import { createVerificationToken, sendVerifyEmailLink, validateActiveToken } from "./auth.token.service";
-import { email, input } from "zod";
 
 export const registerByEmail = async (email: string, role: Role): Promise<void> => {
   const existing = await prisma.user.findUnique({ where: { email } });

@@ -3,7 +3,6 @@ export type UserRole = "USER" | "TENANT"
 export interface TenantProfileData {
     id: string
     businessName: string
-    phone: string
     address: string
     bankName: string
     bankAccountNumber: string
@@ -14,6 +13,7 @@ export interface AuthUser {
     id: string
     name: string | null
     email: string
+    phone: string | null
     role: UserRole
     authProvider: "EMAIL" | "GOOGLE"
     isVerified: boolean
