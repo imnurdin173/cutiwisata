@@ -5,7 +5,13 @@ import { useRef } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { format } from "date-fns";
 import { id as idLocale } from "date-fns/locale";
-import { CheckCircle2, Download, Printer, QrCode, ShieldCheck } from "lucide-react";
+import {
+  CheckCircle2,
+  Download,
+  Printer,
+  QrCode,
+  ShieldCheck,
+} from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -92,8 +98,8 @@ export function BookingCheckinPass({ booking }: BookingCheckinPassCardProps) {
                 bgColor="#ffffff"
                 includeMargin
                 imageSettings={{
-                //   src: CUTIWISATA_LOGO_DATA_URI,
-                src: "/favicon-teal-2.png",
+                  //   src: CUTIWISATA_LOGO_DATA_URI,
+                  src: "/favicon-teal-2.png",
                   height: 44,
                   width: 44,
                   excavate: true,
@@ -113,12 +119,16 @@ export function BookingCheckinPass({ booking }: BookingCheckinPassCardProps) {
           {/* Kolom Kanan: Ringkasan Struk Transaksi */}
           <div className="flex-1 w-full space-y-3 text-base">
             <div>
-              <p className="text-sm text-muted-foreground">Nama Tamu / Pemesan</p>
+              <p className="text-sm text-muted-foreground">
+                Nama Tamu / Pemesan
+              </p>
               <p className="text-lg font-bold">{guestName}</p>
             </div>
 
             <div>
-              <p className="text-sm text-muted-foreground">Properti & Tipe Unit</p>
+              <p className="text-sm text-muted-foreground">
+                Properti & Tipe Unit
+              </p>
               <p className="font-semibold">
                 {property.name} — {booking.roomType.name}
               </p>
@@ -128,19 +138,25 @@ export function BookingCheckinPass({ booking }: BookingCheckinPassCardProps) {
               <div className="rounded-xl bg-muted/40 p-2.5 border">
                 <p className="text-xs text-muted-foreground">Check-In</p>
                 <p className="font-semibold">
-                  {format(new Date(booking.checkIn), "dd MMM yyyy", { locale: idLocale })}
+                  {format(new Date(booking.checkIn), "dd MMM yyyy", {
+                    locale: idLocale,
+                  })}
                 </p>
               </div>
               <div className="rounded-xl bg-muted/40 p-2.5 border">
                 <p className="text-xs text-muted-foreground">Check-Out</p>
                 <p className="font-semibold">
-                  {format(new Date(booking.checkOut), "dd MMM yyyy", { locale: idLocale })}
+                  {format(new Date(booking.checkOut), "dd MMM yyyy", {
+                    locale: idLocale,
+                  })}
                 </p>
               </div>
             </div>
 
             <div className="pt-2 border-t flex items-center justify-between">
-              <span className="text-muted-foreground">Total Dibayar ({booking.nights} malam)</span>
+              <span className="text-muted-foreground">
+                Total Dibayar ({booking.nights} malam)
+              </span>
               <span className="text-xl font-bold text-teal-700 dark:text-teal-400 tabular-nums">
                 Rp {Number(booking.totalPrice).toLocaleString("id-ID")}
               </span>
@@ -152,8 +168,9 @@ export function BookingCheckinPass({ booking }: BookingCheckinPassCardProps) {
         <div className="flex items-start gap-2.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/70 p-3.5 text-sm text-teal-950 dark:text-teal-100">
           <ShieldCheck className="size-5 text-teal-600 shrink-0 mt-0.5" />
           <p>
-            Tunjukkan QR Code <strong>CutiWisata E-Pass</strong> ini kepada resepsionis atau pengelola
-            saat tiba di <strong>{property.name}</strong> untuk verifikasi check-in otomatis.
+            Tunjukkan QR Code <strong>CutiWisata E-Pass</strong> ini kepada
+            resepsionis atau pengelola saat tiba di{" "}
+            <strong>{property.name}</strong> untuk verifikasi check-in otomatis.
           </p>
         </div>
 
